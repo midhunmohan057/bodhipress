@@ -13,6 +13,17 @@ const BOOK_AUTHOR = 'Devendra Kale';
 const BOOK_PRICE = 300;
 const SHIPPING_CHARGE = 50;
 
+const COVER_SLIDES = [
+  {
+    src: '/images/book-uses-and-abuses-front.jpg',
+    alt: `${BOOK_TITLE} - Front Cover`,
+  },
+  {
+    src: '/images/book-uses-and-abuses-back.jpg',
+    alt: `${BOOK_TITLE} - Back Cover`,
+  },
+];
+
 async function postJsonFunction(apiPath: string, fallbackPath: string, payload: unknown) {
   const res = await fetch(apiPath, {
     method: 'POST',
@@ -51,6 +62,9 @@ async function parseJsonOrThrow(res: Response) {
 }
 
 export default function Page() {
+  // --- COVER SLIDESHOW STATE ---
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+
   // --- ORDER & FORM STATE ---
   const [quantity, setQuantity] = useState<number>(1);
   const [fullName, setFullName] = useState<string>('');
@@ -80,7 +94,16 @@ export default function Page() {
   } | null>(null);
 
   const subtotal = BOOK_PRICE * quantity;
-  const totalAmount = subtotal + SHIPPING_CHARGE;
+  const shippingTotal = SHIPPING_CHARGE * quantity;
+  const totalAmount = subtotal + shippingTotal;
+
+  // --- AUTO-SLIDE COVER EVERY 2.5 SECONDS ---
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % COVER_SLIDES.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   // --- LOAD RAZORPAY CHECKOUT.JS ---
   useEffect(() => {
@@ -166,7 +189,7 @@ export default function Page() {
             book_title: BOOK_TITLE,
             quantity: String(quantity),
             book_subtotal_inr: String(subtotal),
-            shipping_inr: String(SHIPPING_CHARGE),
+            shipping_inr: String(shippingTotal),
             customer_name: cleanName,
             customer_email: cleanEmail,
             customer_phone: cleanPhone,
@@ -287,6 +310,8 @@ export default function Page() {
     }
   };
 
+  const currentSlide = COVER_SLIDES[activeSlide];
+
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/30 to-slate-100/80 text-gray-800 overflow-x-hidden">
       {/* Ambient Anamorphic Light Streaks */}
@@ -321,29 +346,31 @@ export default function Page() {
                 <span className="text-xs font-bold text-blue-700">Rs. 300/-</span>
               </div>
 
-              {/* Front & Back Cover Previews */}
+              {/* Auto-Sliding Cover Preview */}
               <div className="mb-6 pb-6 border-b border-slate-200/80">
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="flex flex-col items-center">
-                    <div className="w-28 sm:w-32 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1">
-                      <img
-                        src="/images/book-uses-and-abuses-front.jpg"
-                        alt={`${BOOK_TITLE} - Front Cover`}
-                        className="max-h-full max-w-full w-auto h-auto object-contain block"
-                      />
-                    </div>
-                    <span className="text-[11px] font-semibold text-gray-500 mt-1.5">Front</span>
+                <div className="flex flex-col items-center mb-4">
+                  <div className="w-36 sm:w-44 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1.5">
+                    <img
+                      src={currentSlide.src}
+                      alt={currentSlide.alt}
+                      className="max-h-full max-w-full w-auto h-auto object-contain block transition-opacity duration-300"
+                    />
                   </div>
 
-                  <div className="flex flex-col items-center">
-                    <div className="w-28 sm:w-32 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1">
-                      <img
-                        src="/images/book-uses-and-abuses-back.jpg"
-                        alt={`${BOOK_TITLE} - Back Cover`}
-                        className="max-h-full max-w-full w-auto h-auto object-contain block"
+                  <div className="mt-3 flex items-center justify-center gap-2">
+                    {COVER_SLIDES.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          activeSlide === idx
+                            ? 'w-5 bg-blue-700'
+                            : 'w-2 bg-slate-300 hover:bg-slate-400'
+                        }`}
                       />
-                    </div>
-                    <span className="text-[11px] font-semibold text-gray-500 mt-1.5">Back</span>
+                    ))}
                   </div>
                 </div>
 
@@ -389,9 +416,15 @@ export default function Page() {
                   </span>
                   <span className="font-semibold text-gray-900">₹{subtotal}</span>
                 </div>
+                <div className="flex justify-between text-gray-600">
+                  <span>
+                    Shipping Charges (₹{SHIPPING_CHARGE} &times; {quantity})
+                  </span>
+                  <span className="font-semibold text-gray-900">₹{shippingTotal}</span>
+                </div>
                 <div className="flex justify-between items-baseline border-t border-slate-200/80 pt-3 mt-3">
-                  <span className="text-base font-bold text-gray-900">Book Subtotal</span>
-                  <span className="text-2xl font-bold text-blue-700">Rs. {subtotal}/-</span>
+                  <span className="text-base font-bold text-gray-900">Total Payable</span>
+                  <span className="text-2xl font-bold text-blue-700">Rs. {totalAmount}/-</span>
                 </div>
               </div>
 
@@ -562,16 +595,14 @@ export default function Page() {
                   </div>
                 </div>
 
-                {/* Submit CTA (adds ₹50 shipping when entering payment) */}
+                {/* Submit CTA */}
                 <div className="pt-3">
                   <button
                     type="submit"
                     disabled={isProcessing}
                     className="w-full bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-900 hover:to-indigo-800 disabled:opacity-60 text-white font-bold py-4 px-8 rounded-xl shadow-[0_12px_28px_rgba(29,78,216,0.3)] border border-white/25 text-base uppercase tracking-wide transition-all transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    {isProcessing
-                      ? 'Initiating Payment...'
-                      : `Proceed to Pay Rs. ${totalAmount}/- (Incl. ₹${SHIPPING_CHARGE} Shipping)`}
+                    {isProcessing ? 'Initiating Payment...' : `Proceed to Pay Rs. ${totalAmount}/-`}
                   </button>
                   <p className="text-[11px] text-center text-gray-500 mt-3">
                     Secured by Razorpay &bull; Supports UPI, Cards, NetBanking &amp; Wallets

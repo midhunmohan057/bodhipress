@@ -119,12 +119,14 @@ export default function Page() {
 
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold leading-snug mb-4 text-gray-900 tracking-tight">
                   The Uses and Abuses of Ambedkar :{' '}
-                  <span className="text-blue-700">Intellectual Sycophancy in the Era of Stooges</span>
+                  <span className="block text-base sm:text-lg lg:text-xl font-semibold text-gray-600 mt-1">
+                    Intellectual Sycophancy in the Era of Stooges
+                  </span>
                 </h1>
 
                 {/* Price Pill */}
-                <div className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-blue-200/70 bg-gradient-to-r from-blue-50/90 via-white/85 to-indigo-50/80 backdrop-blur-xl px-5 py-3 mb-6 shadow-xs">
-                  <span className="text-2xl sm:text-3xl font-bold text-gray-900">Rs. 300/-</span>
+                <div className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl border border-blue-200/70 bg-gradient-to-r from-blue-50/90 via-white/85 to-indigo-50/80 backdrop-blur-xl px-3.5 py-2 mb-6 shadow-xs">
+                  <span className="text-sm sm:text-base font-bold text-gray-900">Rs. 300/-</span>
                 </div>
 
                 {/* About the Book */}
