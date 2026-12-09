@@ -13,7 +13,7 @@ const BOOK_AUTHOR = 'Devendra Kale';
 const BOOK_PRICE = 300;
 const SHIPPING_CHARGE = 50;
 
-const COVER_SLIDES = [
+const COVER_IMAGES = [
   {
     src: '/images/book-uses-and-abuses-front.jpg',
     alt: `${BOOK_TITLE} - Front Cover`,
@@ -62,8 +62,8 @@ async function parseJsonOrThrow(res: Response) {
 }
 
 export default function Page() {
-  // --- COVER SLIDESHOW STATE ---
-  const [activeSlide, setActiveSlide] = useState<number>(0);
+  // --- COVER IMAGE INDEX STATE ---
+  const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
   // --- ORDER & FORM STATE ---
   const [quantity, setQuantity] = useState<number>(1);
@@ -97,13 +97,13 @@ export default function Page() {
   const shippingTotal = SHIPPING_CHARGE * quantity;
   const totalAmount = subtotal + shippingTotal;
 
-  // --- AUTO-SLIDE COVER EVERY 2.5 SECONDS ---
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % COVER_SLIDES.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
+  const handlePrevImage = () => {
+    setActiveImageIndex((prev) => (prev - 1 + COVER_IMAGES.length) % COVER_IMAGES.length);
+  };
+
+  const handleNextImage = () => {
+    setActiveImageIndex((prev) => (prev + 1) % COVER_IMAGES.length);
+  };
 
   // --- LOAD RAZORPAY CHECKOUT.JS ---
   useEffect(() => {
@@ -310,7 +310,7 @@ export default function Page() {
     }
   };
 
-  const currentSlide = COVER_SLIDES[activeSlide];
+  const currentImage = COVER_IMAGES[activeImageIndex];
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/30 to-slate-100/80 text-gray-800 overflow-x-hidden">
@@ -346,31 +346,34 @@ export default function Page() {
                 <span className="text-xs font-bold text-blue-700">Rs. 300/-</span>
               </div>
 
-              {/* Auto-Sliding Cover Preview */}
+              {/* Cover Preview with Glass < and > Buttons */}
               <div className="mb-6 pb-6 border-b border-slate-200/80">
                 <div className="flex flex-col items-center mb-4">
                   <div className="w-36 sm:w-44 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1.5">
                     <img
-                      src={currentSlide.src}
-                      alt={currentSlide.alt}
-                      className="max-h-full max-w-full w-auto h-auto object-contain block transition-opacity duration-300"
+                      src={currentImage.src}
+                      alt={currentImage.alt}
+                      className="max-h-full max-w-full w-auto h-auto object-contain block"
                     />
                   </div>
 
-                  <div className="mt-3 flex items-center justify-center gap-2">
-                    {COVER_SLIDES.map((_, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setActiveSlide(idx)}
-                        aria-label={`Slide ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          activeSlide === idx
-                            ? 'w-5 bg-blue-700'
-                            : 'w-2 bg-slate-300 hover:bg-slate-400'
-                        }`}
-                      />
-                    ))}
+                  <div className="mt-3 flex items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handlePrevImage}
+                      aria-label="Previous cover image"
+                      className="w-8 h-8 rounded-full border border-white/80 bg-white/75 backdrop-blur-xl text-gray-800 hover:bg-white/95 hover:text-blue-700 font-bold text-sm shadow-xs transition cursor-pointer flex items-center justify-center"
+                    >
+                      &lt;
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextImage}
+                      aria-label="Next cover image"
+                      className="w-8 h-8 rounded-full border border-white/80 bg-white/75 backdrop-blur-xl text-gray-800 hover:bg-white/95 hover:text-blue-700 font-bold text-sm shadow-xs transition cursor-pointer flex items-center justify-center"
+                    >
+                      &gt;
+                    </button>
                   </div>
                 </div>
 
