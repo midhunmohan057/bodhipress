@@ -8,7 +8,7 @@ declare global {
 }
 
 const BOOK_TITLE =
-  "Intellectual Sycophancy in the Era of Stooges: A Review of Teltumbde's Iconoclast";
+  'The Uses and Abuses of Ambedkar : Intellectual Sycophancy in the Era of Stooges';
 const BOOK_AUTHOR = 'Devendra Kale';
 const BOOK_PRICE = 300;
 const SHIPPING_CHARGE = 50;
@@ -318,29 +318,41 @@ export default function Page() {
                 <span className="inline-block rounded-full border border-blue-200/80 bg-blue-50/80 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-700">
                   Order Summary
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  Rs. 350/-
-                </span>
+                <span className="text-xs font-bold text-blue-700">Rs. 300/-</span>
               </div>
 
-              {/* Strictly Constrained Cover Preview */}
-              <div className="flex flex-col sm:flex-row lg:flex-col items-center sm:items-start lg:items-center gap-4 mb-6 pb-6 border-b border-slate-200/80">
-                <div className="w-32 sm:w-36 aspect-[2/3] shrink-0 overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1.5">
-                  <img
-                    src="/images/book-intellectual-sycophancy.jpg"
-                    alt={BOOK_TITLE}
-                    className="max-h-full max-w-full w-auto h-auto object-contain block"
-                  />
+              {/* Front & Back Cover Previews */}
+              <div className="mb-6 pb-6 border-b border-slate-200/80">
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <div className="flex flex-col items-center">
+                    <div className="w-28 sm:w-32 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1">
+                      <img
+                        src="/images/book-uses-and-abuses-front.jpg"
+                        alt={`${BOOK_TITLE} - Front Cover`}
+                        className="max-h-full max-w-full w-auto h-auto object-contain block"
+                      />
+                    </div>
+                    <span className="text-[11px] font-semibold text-gray-500 mt-1.5">Front</span>
+                  </div>
+
+                  <div className="flex flex-col items-center">
+                    <div className="w-28 sm:w-32 aspect-[2/3] overflow-hidden rounded-lg border border-slate-200/90 bg-white shadow-md flex items-center justify-center p-1">
+                      <img
+                        src="/images/book-uses-and-abuses-back.jpg"
+                        alt={`${BOOK_TITLE} - Back Cover`}
+                        className="max-h-full max-w-full w-auto h-auto object-contain block"
+                      />
+                    </div>
+                    <span className="text-[11px] font-semibold text-gray-500 mt-1.5">Back</span>
+                  </div>
                 </div>
-                <div className="min-w-0 flex-1 text-center sm:text-left lg:text-center">
-                  <h2 className="font-serif font-bold text-lg sm:text-xl text-gray-900 leading-snug break-words">
+
+                <div className="min-w-0 text-center">
+                  <h2 className="font-serif font-bold text-base sm:text-lg text-gray-900 leading-snug break-words">
                     {BOOK_TITLE}
                   </h2>
                   <p className="text-xs sm:text-sm font-medium text-gray-600 mt-1.5">
                     {BOOK_AUTHOR}
-                  </p>
-                  <p className="text-xs text-blue-700 font-semibold mt-1">
-                    Bodhi Press &bull; October 2026
                   </p>
                 </div>
               </div>
@@ -377,13 +389,9 @@ export default function Page() {
                   </span>
                   <span className="font-semibold text-gray-900">₹{subtotal}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
-                  <span>Shipping Charges</span>
-                  <span className="font-semibold text-gray-900">₹{SHIPPING_CHARGE}</span>
-                </div>
                 <div className="flex justify-between items-baseline border-t border-slate-200/80 pt-3 mt-3">
-                  <span className="text-base font-bold text-gray-900">Total Payable</span>
-                  <span className="text-2xl font-bold text-blue-700">Rs. {totalAmount}/-</span>
+                  <span className="text-base font-bold text-gray-900">Book Subtotal</span>
+                  <span className="text-2xl font-bold text-blue-700">Rs. {subtotal}/-</span>
                 </div>
               </div>
 
@@ -395,7 +403,7 @@ export default function Page() {
                 <div className="grid grid-cols-2 gap-y-2.5 gap-x-3">
                   <div>
                     <span className="text-gray-500 block text-[11px]">Publisher</span>
-                    <span className="font-semibold text-gray-900">Bodhi Press</span>
+                    <span className="font-semibold text-gray-900">Bodhi Press Foundation</span>
                   </div>
                   <div>
                     <span className="text-gray-500 block text-[11px]">Format</span>
@@ -406,8 +414,8 @@ export default function Page() {
                     <span className="font-semibold text-gray-900">English</span>
                   </div>
                   <div>
-                    <span className="text-gray-500 block text-[11px]">Publication Date</span>
-                    <span className="font-semibold text-gray-900">October 2026</span>
+                    <span className="text-gray-500 block text-[11px]">ISBN</span>
+                    <span className="font-semibold text-gray-900">978-81-181829-0-0</span>
                   </div>
                 </div>
               </div>
@@ -419,7 +427,7 @@ export default function Page() {
             <div className="pointer-events-none absolute -top-12 inset-x-10 h-20 bg-gradient-to-r from-blue-500/15 via-cyan-400/20 to-indigo-500/15 blur-2xl" />
 
             <div className="relative z-10">
-              <h1 className="text-2xl sm:text-4xl font-serif font-bold text-gray-900 mb-2">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-serif font-bold text-gray-900 mb-1.5">
                 Shipping &amp; Order Details
               </h1>
               <p className="text-sm text-gray-600 mb-6">
@@ -554,14 +562,16 @@ export default function Page() {
                   </div>
                 </div>
 
-                {/* Submit CTA */}
+                {/* Submit CTA (adds ₹50 shipping when entering payment) */}
                 <div className="pt-3">
                   <button
                     type="submit"
                     disabled={isProcessing}
                     className="w-full bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-900 hover:to-indigo-800 disabled:opacity-60 text-white font-bold py-4 px-8 rounded-xl shadow-[0_12px_28px_rgba(29,78,216,0.3)] border border-white/25 text-base uppercase tracking-wide transition-all transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    {isProcessing ? 'Initiating Payment...' : `Proceed to Pay Rs. ${totalAmount}/-`}
+                    {isProcessing
+                      ? 'Initiating Payment...'
+                      : `Proceed to Pay Rs. ${totalAmount}/- (Incl. ₹${SHIPPING_CHARGE} Shipping)`}
                   </button>
                   <p className="text-[11px] text-center text-gray-500 mt-3">
                     Secured by Razorpay &bull; Supports UPI, Cards, NetBanking &amp; Wallets
@@ -572,19 +582,18 @@ export default function Page() {
           </div>
         </div>
 
-        {/* BOTTOM EDITORIAL SECTION: ABOUT THE BOOK, KEY HIGHLIGHTS & ABOUT THE AUTHOR */}
+        {/* BOTTOM EDITORIAL SECTION: ABOUT THE BOOK & ABOUT THE AUTHOR */}
         <div className="mt-10 rounded-3xl border border-white/80 bg-white/75 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_24px_70px_rgba(15,23,42,0.07)] relative overflow-hidden">
           <div className="pointer-events-none absolute -top-10 inset-x-10 h-16 bg-gradient-to-r from-transparent via-blue-400/20 to-transparent blur-2xl" />
 
-          <div className="relative z-10 space-y-8">
-            {/* About the Book */}
+          <div className="relative z-10 space-y-6">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3">
                 About the Book
               </h3>
               <div className="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
                 <p>
-                  <strong className="text-gray-900">Intellectual Sycophancy in the Era of Stooges</strong> is a direct, chapter-by-chapter rebuttal to Anand Teltumbde’s <em>Iconoclast</em>. Writing as an independent voice outside academia, Devendra Kale challenges the ongoing academicization and misrepresentation of Dr. B. R. Ambedkar’s legacy.
+                  <strong className="text-gray-900">{BOOK_TITLE}</strong> is a direct, chapter-by-chapter rebuttal to Anand Teltumbde’s <em>Iconoclast</em>. Writing as an independent voice outside academia, Devendra Kale challenges the ongoing academicization and misrepresentation of Dr. B. R. Ambedkar’s legacy.
                 </p>
                 <p>
                   The book tackles class-reductionist readings of caste, refutes attempts to reduce Ambedkar’s philosophy to Western pragmatism, and exposes the performative reformism of the Right. Re-examining key historical moments—from the Mahad and Nasik Satyagrahas to the transformative scope of conversion to Buddhism—it provides an uncompromising defense of independent Dalit agency.
@@ -592,32 +601,6 @@ export default function Page() {
               </div>
             </div>
 
-            {/* Key Highlights */}
-            <div className="rounded-2xl border border-white/85 bg-white/65 backdrop-blur-xl p-5 sm:p-6">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-4">
-                Key Highlights
-              </h3>
-              <ul className="grid sm:grid-cols-2 gap-3.5 text-xs sm:text-sm text-gray-700">
-                <li className="rounded-xl border border-slate-200/80 bg-white/80 p-3.5">
-                  <strong className="text-gray-900 block mb-1">Direct Counter-Narrative</strong>
-                  A systematic response to Anand Teltumbde’s <em>Iconoclast</em>.
-                </li>
-                <li className="rounded-xl border border-slate-200/80 bg-white/80 p-3.5">
-                  <strong className="text-gray-900 block mb-1">Defense of Autonomous Politics</strong>
-                  Exposes attempts by privileged intellectual elites to appropriate Dalit movements.
-                </li>
-                <li className="rounded-xl border border-slate-200/80 bg-white/80 p-3.5">
-                  <strong className="text-gray-900 block mb-1">Critique of Left and Right</strong>
-                  Unmasks Left class-reductionism and the tokenistic reformism of Hindutva ideologues.
-                </li>
-                <li className="rounded-xl border border-slate-200/80 bg-white/80 p-3.5">
-                  <strong className="text-gray-900 block mb-1">Indigenous Intellectual Roots</strong>
-                  Traces Ambedkar’s philosophy to the lineage of Buddha, Kabir, and Jotirao Phule.
-                </li>
-              </ul>
-            </div>
-
-            {/* About the Author */}
             <div className="rounded-2xl border border-blue-900/10 bg-blue-50/45 backdrop-blur-md p-4 sm:p-5 text-xs sm:text-sm text-gray-700 leading-relaxed">
               <span className="font-bold text-blue-900">About the Author: </span>
               Devendra Kale is an engineering professional and independent writer in the Ambedkarite tradition.

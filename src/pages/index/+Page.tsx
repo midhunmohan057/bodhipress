@@ -6,6 +6,10 @@ interface AnimatedNumberProps {
   suffix?: string;
 }
 
+const BOOK_TITLE =
+  'The Uses and Abuses of Ambedkar : Intellectual Sycophancy in the Era of Stooges';
+const BOOK_AUTHOR = 'Devendra Kale';
+
 // Reusable component for the scrolling number animation
 const AnimatedNumber: React.FC<AnimatedNumberProps> = ({ end, suffix = "" }) => {
   const [count, setCount] = useState<number>(0);
@@ -69,8 +73,8 @@ export default function Page() {
               <div className="relative aspect-[4/5] w-full rounded-2xl border border-white/90 bg-gradient-to-br from-white/90 via-slate-50/75 to-blue-50/75 backdrop-blur-xl overflow-hidden shadow-[0_18px_45px_rgba(30,58,138,0.12)] max-w-md mx-auto md:max-w-full flex items-center justify-center p-6 sm:p-8">
                 <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-16 bg-gradient-to-r from-transparent via-blue-400/15 to-transparent blur-xl" />
                 <img
-                  src="/images/book-intellectual-sycophancy.jpg"
-                  alt="Intellectual Sycophancy in the Era of Stooges: A Review of Teltumbde's Iconoclast"
+                  src="/images/book-uses-and-abuses-front.jpg"
+                  alt={BOOK_TITLE}
                   className="relative z-10 w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.18)]"
                 />
               </div>
@@ -101,7 +105,7 @@ export default function Page() {
               </div>
             </div>
 
-            {/* RIGHT: Book Description, Highlights, Author & Order CTA (7 cols) */}
+            {/* RIGHT: Book Description, Author & Order CTA (7 cols) */}
             <div className="md:col-span-7 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 mb-4">
@@ -109,56 +113,28 @@ export default function Page() {
                     New Release • Bodhi Press
                   </span>
                   <span className="inline-block rounded-full border border-slate-200/80 bg-white/80 backdrop-blur-md px-3.5 py-1 text-xs font-semibold text-gray-700">
-                    By Devendra Kale
+                    By {BOOK_AUTHOR}
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold leading-[1.14] mb-4 text-gray-900 tracking-tight">
-                  Intellectual Sycophancy in the Era of Stooges:{' '}
-                  <span className="text-blue-700">A Review of Teltumbde&apos;s Iconoclast</span>
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold leading-snug mb-4 text-gray-900 tracking-tight">
+                  The Uses and Abuses of Ambedkar :{' '}
+                  <span className="text-blue-700">Intellectual Sycophancy in the Era of Stooges</span>
                 </h1>
 
-                {/* Price & Shipping Glass Pill */}
+                {/* Price Pill */}
                 <div className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-blue-200/70 bg-gradient-to-r from-blue-50/90 via-white/85 to-indigo-50/80 backdrop-blur-xl px-5 py-3 mb-6 shadow-xs">
-                  <span className="text-2xl sm:text-3xl font-bold text-gray-900">Rs. 350/-</span>
-                  <span className="text-xs sm:text-sm font-medium text-gray-600">
-                    (₹300 book + ₹50 shipping charges)
-                  </span>
+                  <span className="text-2xl sm:text-3xl font-bold text-gray-900">Rs. 300/-</span>
                 </div>
 
                 {/* About the Book */}
                 <div className="space-y-3.5 text-gray-700 text-sm sm:text-base leading-relaxed mb-6">
                   <p>
-                    <strong className="text-gray-900">Intellectual Sycophancy in the Era of Stooges</strong> is a direct, chapter-by-chapter rebuttal to Anand Teltumbde’s <em>Iconoclast</em>. Writing as an independent voice outside academia, Devendra Kale challenges the ongoing academicization and misrepresentation of Dr. B. R. Ambedkar’s legacy.
+                    <strong className="text-gray-900">{BOOK_TITLE}</strong> is a direct, chapter-by-chapter rebuttal to Anand Teltumbde’s <em>Iconoclast</em>. Writing as an independent voice outside academia, Devendra Kale challenges the ongoing academicization and misrepresentation of Dr. B. R. Ambedkar’s legacy.
                   </p>
                   <p>
                     The book tackles class-reductionist readings of caste, refutes attempts to reduce Ambedkar’s philosophy to Western pragmatism, and exposes the performative reformism of the Right. Re-examining key historical moments—from the Mahad and Nasik Satyagrahas to the transformative scope of conversion to Buddhism—it provides an uncompromising defense of independent Dalit agency.
                   </p>
-                </div>
-
-                {/* Key Highlights */}
-                <div className="rounded-2xl border border-white/80 bg-white/60 backdrop-blur-xl p-5 mb-6">
-                  <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3.5">
-                    Key Highlights
-                  </h2>
-                  <ul className="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-700">
-                    <li className="rounded-xl border border-slate-200/70 bg-white/75 p-3">
-                      <strong className="text-gray-900 block mb-0.5">Direct Counter-Narrative</strong>
-                      A systematic response to Anand Teltumbde’s <em>Iconoclast</em>.
-                    </li>
-                    <li className="rounded-xl border border-slate-200/70 bg-white/75 p-3">
-                      <strong className="text-gray-900 block mb-0.5">Defense of Autonomous Politics</strong>
-                      Exposes attempts by privileged intellectual elites to appropriate Dalit movements.
-                    </li>
-                    <li className="rounded-xl border border-slate-200/70 bg-white/75 p-3">
-                      <strong className="text-gray-900 block mb-0.5">Critique of Left and Right</strong>
-                      Unmasks Left class-reductionism and the tokenistic reformism of Hindutva ideologues.
-                    </li>
-                    <li className="rounded-xl border border-slate-200/70 bg-white/75 p-3">
-                      <strong className="text-gray-900 block mb-0.5">Indigenous Intellectual Roots</strong>
-                      Traces Ambedkar’s philosophy to the lineage of Buddha, Kabir, and Jotirao Phule.
-                    </li>
-                  </ul>
                 </div>
 
                 {/* About the Author */}
@@ -174,10 +150,10 @@ export default function Page() {
                   href="/order"
                   className="w-full sm:w-auto bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-900 hover:to-indigo-800 text-white px-9 py-4 rounded-xl font-bold transition-all transform hover:-translate-y-0.5 cursor-pointer text-center shadow-[0_12px_28px_rgba(29,78,216,0.3)] border border-white/25 block"
                 >
-                  Order the Book — ₹350 &rarr;
+                  Order the Book — ₹300 &rarr;
                 </a>
                 <span className="text-xs text-gray-500 text-center sm:text-left">
-                  Direct dispatch from Bodhi Press • Nationwide shipping included
+                  Direct dispatch from Bodhi Press • Nationwide shipping available
                 </span>
               </div>
             </div>

@@ -6,8 +6,10 @@ export default function Header() {
 
   return (
     <>
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <header className="relative border-b border-white/75 bg-white/75 backdrop-blur-2xl sticky top-0 z-40 shadow-[0_10px_35px_rgba(15,23,42,0.06)] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent blur-xl" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           
           {/* Logo */}
           <a href="/" className="flex items-center gap-3 group">
@@ -19,15 +21,34 @@ export default function Header() {
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8 text-sm font-semibold text-gray-700">
-            <a href="#" className="hover:text-blue-700 transition">Team</a>
-            <a href="#" className="hover:text-blue-700 transition">TAC Media School</a>
+            <a
+              href="https://theambedkarianchronicle.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-700 transition"
+            >
+              The Ambedkarian Chronicle
+            </a>
+            <a
+              href="https://theambedkarianchronicle.in/Team"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-700 transition"
+            >
+              Team
+            </a>
           </nav>
 
           {/* Desktop Actions & Mobile Hamburger Trigger */}
           <div className="flex items-center gap-4">
-            <button className="hidden sm:block bg-blue-700 text-white px-5 py-2.5 rounded font-bold text-sm hover:bg-blue-800 transition cursor-pointer">
+            <a
+              href="https://theambedkarianchronicle.in/subscribe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center justify-center bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-700 hover:from-blue-900 hover:to-indigo-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm border border-white/25 shadow-[0_8px_22px_rgba(29,78,216,0.24)] transition cursor-pointer"
+            >
               Support Us
-            </button>
+            </a>
 
             {/* Hamburger Button */}
             <button 
