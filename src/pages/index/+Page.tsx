@@ -9,6 +9,7 @@ interface AnimatedNumberProps {
 const BOOK_TITLE =
   'The Uses and Abuses of Ambedkar : Intellectual Sycophancy in the Era of Stooges';
 const BOOK_AUTHOR = 'Devendra Kale';
+const SUBSCRIBE_URL = 'https://theambedkarianchronicle.in/subscribe';
 
 // Reusable component for the scrolling number animation
 const AnimatedNumber: React.FC<AnimatedNumberProps> = ({ end, suffix = "" }) => {
@@ -187,7 +188,7 @@ export default function Page() {
                 Explore Our Work
               </a>
               <a 
-                href="https://theambedkarianchronicle.in/subscribe" 
+                href={SUBSCRIBE_URL} 
                 target="_blank" rel="noopener noreferrer"
                 className="w-full sm:w-auto border border-blue-700/80 bg-white/70 backdrop-blur-md text-blue-700 px-8 py-3.5 rounded-xl font-bold hover:bg-blue-50/80 transition cursor-pointer text-center block"
               >
@@ -236,34 +237,6 @@ export default function Page() {
             <a href="https://theambedkarianchronicle.in/team" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-bold inline-flex items-center mt-2 hover:underline">
               Read more about us <span className="ml-2">&rarr;</span>
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT WE DO SECTION */}
-      <section className="relative z-10 py-14 md:py-20 px-6 max-w-7xl mx-auto text-center">
-        <h3 className="text-blue-700 font-bold uppercase tracking-widest text-xs sm:text-sm mb-12 md:mb-14">Our Work</h3>
-        
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-xs flex flex-col items-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50/90 border border-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl mb-5">📖</div>
-            <h4 className="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-gray-900">Publishing</h4>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">Books, journals, essays, reports, and digital publications that contribute to public understanding and intellectual exchange.</p>
-          </div>
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-xs flex flex-col items-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50/90 border border-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl mb-5">🔍</div>
-            <h4 className="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-gray-900">Research</h4>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">Research and documentation projects that advance critical inquiry across social, cultural, historical, and contemporary issues.</p>
-          </div>
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-xs flex flex-col items-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50/90 border border-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl mb-5">🎓</div>
-            <h4 className="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-gray-900">Education</h4>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">Workshops, training programs, mentorship initiatives, and learning opportunities that strengthen skills in writing, research, media, and public engagement.</p>
-          </div>
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-xs flex flex-col items-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50/90 border border-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl mb-5">👥</div>
-            <h4 className="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-gray-900">Public Discourse</h4>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">Creating spaces for dialogue, reflection, and debate through events, conversations, publications, and digital platforms.</p>
           </div>
         </div>
       </section>
@@ -460,9 +433,14 @@ export default function Page() {
           </div>
           
           <div className="shrink-0 w-full md:w-auto relative z-10 mt-4 md:mt-0 flex items-center">
-            <button className="w-full md:w-auto bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition cursor-pointer text-center shadow-xs">
+            <a
+              href={SUBSCRIBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full md:w-auto bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition cursor-pointer text-center shadow-xs block"
+            >
               Support Bodhi Press Foundation
-            </button>
+            </a>
           </div>
         </div>
       </section>

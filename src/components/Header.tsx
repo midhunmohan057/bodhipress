@@ -13,7 +13,11 @@ export default function Header() {
           
           {/* Logo */}
           <a href="/" className="flex items-center gap-3 group">
-           
+            <img
+              src="/images/bodhipress-logo.png"
+              alt="Bodhi Press Foundation Logo"
+              className="h-10 w-auto object-contain shrink-0"
+            />
             <div className="font-serif font-bold text-lg leading-tight uppercase tracking-wide text-gray-900">
               Bodhi Press <br /> Foundation
             </div>
